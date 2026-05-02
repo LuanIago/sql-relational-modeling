@@ -1,3 +1,5 @@
+🇧🇷 [Português](README.pt-br.md) | 🇺🇸 English
+
 # 🗄️ SQL & Relational Modeling
 
 This repository contains assignments and exercises developed during the course **SQL and Relational Modeling**, focusing on database design, data organization, and fundamental SQL operations.
