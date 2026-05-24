@@ -34,8 +34,8 @@ Durante a disciplina, estou trabalhando com:
 
 Cada pasta representa um trabalho ou atividade prática da disciplina:
 
-- `assignment-01` → Introdução e modelagem básica
-- `assignment-02` → (em desenvolvimento)
+- `assignment-01` → Introdução e Modelagem Básica
+- `assignment-02` → Normalização de Banco de Dados SQL e Modelagem Relacional
 - `assignment-03` → (em desenvolvimento)
 - `assignment-04` → (em desenvolvimento)
 

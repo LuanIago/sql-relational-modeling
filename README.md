@@ -34,8 +34,8 @@ During this course, I work with:
 
 Each folder represents an assignment or practical activity developed during the course:
 
-- `assignment-01` → Introduction and basic modeling
-- `assignment-02` → (in progress)
+- `assignment-01` → Introduction and Basic Modeling
+- `assignment-02` → SQL Database Normalization and Relational Modeling
 - `assignment-03` → (in progress)
 - `assignment-04` → (in progress)
 
