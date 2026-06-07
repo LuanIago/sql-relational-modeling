@@ -36,7 +36,7 @@ Cada pasta representa um trabalho ou atividade prática da disciplina:
 
 - `assignment-01` → Introdução e Modelagem Básica
 - `assignment-02` → Normalização de Banco de Dados SQL e Modelagem Relacional
-- `assignment-03` → (em desenvolvimento)
+- `assignment-03` → Manipulação de Dados SQL e Manutenção de Banco de Dados
 - `assignment-04` → (em desenvolvimento)
 
 ---
