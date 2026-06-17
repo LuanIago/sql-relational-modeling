@@ -37,7 +37,7 @@ Each folder represents an assignment or practical activity developed during the 
 - `assignment-01` → Introduction and Basic Modeling
 - `assignment-02` → SQL Database Normalization and Relational Modeling
 - `assignment-03` → SQL Data Manipulation and Database Maintenance
-- `assignment-04` → (in progress)
+- `assignment-04` → Advanced SQL Queries, Relational Modeling, and Database Normalization
 
 ---
 
