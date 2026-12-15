@@ -1,4 +1,12 @@
 # =========================
+# College documentation files
+# =========================
+assignment-01/college_documentation/
+assignment-02/college_documentation/
+assignment-03/college_documentation/
+assignment-04/college_documentation/
+
+# =========================
 # OS files
 # =========================
 .DS_Store
@@ -42,12 +50,12 @@ temp/
 *.backup
 
 # =========================
-# Python (caso use scripts)
+# Python 
 # =========================
 __pycache__/
 *.py[cod]
 
 # =========================
-# Jupyter Notebook (se usar)
+# Jupyter Notebook 
 # =========================
 .ipynb_checkpoints/
