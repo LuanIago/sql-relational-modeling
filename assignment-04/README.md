@@ -4,106 +4,120 @@
 
 This repository contains the fourth assignment developed for the **SQL and Relational Modeling** course.
 
-The project is split into two strategic phases: **Advanced SQL Queries** and an end-to-end **Relational Database Design Project**. Using **SQL** with **DuckDB** inside the **Deepnote** environment, the assignment simulates real-world backend workflows where raw, unconstrained datasets imported from CSV files must be audited, queried, and transformed into highly optimized relational structures.
+The project is split into two strategic phases: **Advanced SQL Queries** and an end-to-end **Relational Database Design Project**. Originally authored for Deepnote/DuckDB, the implementation in this repository runs locally using **SQLite** inside a **Jupyter Notebook** with **Python** (`sqlite3` and `pandas`), simulating real-world backend workflows where raw, unconstrained datasets imported from CSV files must be audited, queried, and transformed into properly structured relational tables.
 
-Phase A explores two distinct structural domains—a municipal library system and a football league system—focusing on advanced querying techniques, data migrations, conditional mutations, self-joins, and debugging faulty aggregation logic. Phase B addresses data architecture, walking through a full database engineering lifecycle to transition a fragmented e-commerce spreadsheet marketplace into a normalized, transactional schema following strict database normal forms ($1\text{NF}$, $2\text{NF}$, and $3\text{NF}$).
+- **Phase A — Queries (Exercises 1–12):** Explores two distinct domains—**Biblioteca Municipal** (municipal library system) and **Liga de Futebol** (football league system)—covering DDL with constraints, data migrations, anti-joins, multi-alias joins, self-joins, `UNION ALL` aggregations, conditional updates, and debugging faulty SQL grouping logic.
+- **Phase B — Modeling Project (Exercises 13–16):** Walks through a full database engineering lifecycle to transition a denormalized artisanal marketplace spreadsheet (**Feito à Mão Marketplace**) into a normalized transactional schema adhering to **1NF**, **2NF**, and **3NF**.
 
 ---
 
 ## 🎯 Main Objectives
 
-- **Migrate and Restructure Raw Data:** Transform unconstrained datasets loaded directly from raw CSV files into properly typed tables bound by structural constraints.
-- **Implement Robust Structural Constraints:** Enforce data integrity across entities by applying `PRIMARY KEY`, `FOREIGN KEY`, `NOT NULL`, and `UNIQUE` properties.
-- **Write Complex Entity Relationships:** Formulate advanced query joins including `INNER JOIN`, `LEFT JOIN` (anti-joins to isolate unlinked records), and `SELF-JOIN` arrangements.
-- **Perform Multi-Dimensional Data Aggregations:** Combine, group, and analyze multi-source transactional records using aggregate math functions and logical filtering.
-- **Refactor Legacy Code and Debug Groupings:** Audit and optimize broken SQL syntax containing misplaced filter scopes (`WHERE` vs. `HAVING` misalignments).
-- **Design Normalized Architectures from Scratch:** Analyze real-world business requirements to map appropriate entity scopes and cardinality limits.
-- **Eliminate Systematic Redundancy:** Dissect flat-file data vulnerabilities to systematically resolve $1\text{NF}$, $2\text{NF}$, and $3\text{NF}$ design violations.
-- **Execute Immutable Auditing Workflows:** Ensure time-ordered transactional auditing by capturing historical state-of-purchase parameters.
+- **Migrate and Restructure Raw Data:** Transform unconstrained datasets loaded from CSV files via `pandas` into properly typed SQLite tables with structural constraints.
+- **Implement Robust Constraints:** Enforce data integrity across entities using `PRIMARY KEY`, `FOREIGN KEY`, `NOT NULL`, `UNIQUE`, and `CHECK`.
+- **Write Complex Joins:** Formulate queries using `INNER JOIN`, `LEFT JOIN` (including anti-joins to isolate unlinked records), multiple table aliases, and `SELF-JOIN`.
+- **Perform Aggregations & Set Operations:** Combine and analyze dual-role match data using `UNION ALL`, `GROUP BY`, `SUM`, and `COUNT`.
+- **Debug Legacy SQL Queries:** Identify and fix misplaced aggregation filters (`WHERE` vs. `HAVING`), incomplete `GROUP BY` clauses, false positives from `LEFT JOIN` + `COUNT(*)`, and inverted sorting.
+- **Design Normalized Architectures:** Model entities, cardinalities (`1:1`, `1:N`, `N:N`), and associative tables from business requirements.
+- **Eliminate Systematic Redundancy:** Resolve **1NF**, **2NF**, and **3NF** violations present in flat-file spreadsheets.
+- **Preserve Historical Pricing:** Capture point-in-time transaction prices (`preco_unitario`) independently from mutable catalog prices (`preco_base`).
 
 ---
 
 ## 🛠️ Technologies Used
 
-- **SQL** (Advanced Querying, DDL, and DML)
-- **DuckDB** (In-Memory Columnar Database Engine)
-- **Deepnote** (Collaborative Cloud-Based Notebook Environment)
-- **CSV Dataset Utilities** (`read_csv_auto`)
+- **SQL (SQLite)**
+- **Python** (`sqlite3` and `pandas`)
+- **Jupyter Notebook**
+- **CSV Datasets** (loaded via `pandas.read_csv()` and `.to_sql()`)
 
 ---
 
 ## 🧠 Concepts Practiced
 
 ### Relational Modeling & Schema Design
-
-- Entity definition and behavioral isolation.
-- Cardinality architecture mapping ($1:1$, $1:N$, and $N:N$ junction frameworks).
-- Referential cascading constraints and unique candidate identifiers.
+- Entity definition and separation of concerns
+- Cardinality mapping (`1:1`, `1:N`, and `N:N` associative tables)
+- Composite primary keys and `UNIQUE` / `NOT NULL` / `CHECK` constraints
 
 ### Advanced Query Design & Computations
-
-- Complex relational algebra using distinct data table aliases.
-- Anti-join patterns utilizing `LEFT JOIN` combined with `IS NULL` filters.
-- Unifying structural sets to track distinct entity roles concurrently.
-- Self-referencing tables via mathematical matrix combination filters.
+- Multi-table joins using distinct aliases (`times` referenced as player team, home team, and away team)
+- Anti-join patterns (`LEFT JOIN` + `WHERE ... IS NULL`)
+- Combining home/away match perspectives with `UNION ALL`
+- Self-referencing combinations (`SELF-JOIN` with `j1.id < j2.id`)
 
 ### Database Maintenance & Data Mutations
-
-- In-place relational structural evolution via schema alterations.
-- Targeted attribute modification utilizing explicit logical evaluation scopes.
-- Simultaneous relational insertions matching distributed parent dependencies.
+- Schema evolution with `ALTER TABLE ... ADD COLUMN`
+- Conditional updates using `CASE` and `WHERE`
+- Simultaneous multi-row `INSERT` statements
 
 ### Normalization Engineering
-
-- **First Normal Form ($1\text{NF}$):** Eradicating multi-valued fields and nested array strings.
-- **Second Normal Form ($2\text{NF}$):** Resolving partial functional dependencies on composite candidate keys.
-- **Third Normal Form ($3\text{NF}$):** Breaking down transitive dependencies tied to non-prime operational attributes.
+- **First Normal Form (1NF):** Eliminating multi-valued cells (`categorias` separated by `;`).
+- **Second Normal Form (2NF):** Removing partial functional dependencies by separating order headers (`pedidos`) from line items (`itens_pedidos`).
+- **Third Normal Form (3NF):** Removing transitive dependencies by extracting `clientes`, `vendedores`, and `contas_bancarias` into dedicated tables.
 
 ---
 
-## 🗂️ Business Scenarios
+## 🗂️ Business Scenarios & Exercises Covered
 
-The codebase is engineered across three independent operational simulation environments:
+### Phase A — Queries (Exercises 1–12)
 
-### 🏢 System 1: Municipal Library System
+#### System 1: Biblioteca Municipal (`autores.csv`, `livros.csv`, `membros.csv`, `emprestimos.csv`)
+1. **Employee Table (`funcionarios`):** Created a constrained table from scratch, inserted 4 employees, and queried ordered by `data_admissao DESC`.
+2. **Catalog Migration (`livros_catalogo`):** Created a structured version of `livros` with `PRIMARY KEY`, `NOT NULL`, and `FOREIGN KEY (autor_id) REFERENCES autores(id)`, migrating all records.
+3. **Catalog Listing (`INNER JOIN`):** Joined `livros_catalogo` and `autores` to list book title, author name, and publication year.
+4. **Never-Borrowed Books (Anti-Join):** Used `LEFT JOIN` between `livros_catalogo` and `emprestimos` with `WHERE e.id IS NULL` (plus `INNER JOIN autores`) to identify uncirculated books.
+5. **Genre Evolution & New Acquisitions:** Added the `genero` column via `ALTER TABLE`, populated values using `UPDATE` + `CASE`, and inserted two new books (`id` 12 and 13).
+6. **Overdue Fine Adjustment:** Applied a 50% increase (`valor_multa * 1.5`) to open loans (`data_devolucao_real IS NULL AND valor_multa > 0`).
 
-Focused on structural data migration and tracking short-term lending workflows:
+#### System 2: Liga de Futebol (`times.csv`, `jogadores.csv`, `partidas.csv`, `gols.csv`)
+7. **Detailed Goal Report:** Joined `gols`, `jogadores`, `partidas`, and `times` three times using aliases (`tj`, `tm`, `tv`) to show scorer, player team, home team, away team, and minute.
+8. **Full Player Scoring Summary:** Used `LEFT JOIN` and `COUNT(g.id)` to list all 12 players, including those with `0` goals.
+9. **Teammate Duos (`SELF-JOIN`):** Joined `jogadores` with itself (`j1.time_id = j2.time_id AND j1.id < j2.id`) to generate unique teammate pairs per club.
+10. **Goal Difference Standings:** Used `UNION ALL` to unify home and away match statistics and calculate `gols_pro`, `gols_contra`, and `saldo` per team.
+11. **Debugging Top Scorers Query:** Identified and fixed four SQL defects (`WHERE COUNT(*)` → `HAVING`, incomplete `GROUP BY`, `LEFT JOIN + COUNT(*)` → `INNER JOIN + COUNT(g.id)`, and ascending → descending `ORDER BY`).
+12. **New Match Registration:** Inserted match `id = 11` (`Palmeiras 2x1 Corinthians`) and its 3 goals, then verified the insertion with an `INNER JOIN`.
 
-- Enforcing programmatic constraints onto loosely typed catalog schemas.
-- Isolating uncirculated literature components via anti-join queries.
-- Evolving active book catalogs to support structural genre categorization.
-- Applying conditional, compounding fine-rate multi-line recalculations.
+### Phase B — Modeling Project (Exercises 13–16)
 
-### ⚽ System 2: Football League Administration
+#### System 3: Feito à Mão Marketplace (`pedidos_planilha.csv`)
+13. **Reflection & Entity Analysis:** Critiqued redundancy and 1NF violations in the original spreadsheet and identified 8 entities: `clientes`, `vendedores`, `contas_bancarias`, `produtos`, `categorias`, `pedidos`, `itens_pedidos`, and `produto_categorias`.
+14. **Relationships & Keys:** Documented cardinalities (`1:1`, `1:N`, `N:N`), foreign key placement, composite keys, and historical price capture (`preco_unitario` in `itens_pedidos`).
+15. **Normalization Analysis:** Explicitly pointed out spreadsheet violations in **1NF**, **2NF**, and **3NF** and explained how the proposed schema resolves each one.
+16. **Physical Implementation & Verification:** Executed `CREATE TABLE` statements with all constraints (`PK`, `FK`, `UNIQUE`, `NOT NULL`, `CHECK`), inserted the normalized data reproducing all 6 original spreadsheet rows, and ran a verification `JOIN` aggregating item counts and order totals (`P001`–`P004`).
 
-Centered around high-performance sports analytics and complex mathematical aggregations:
+---
 
-- Consolidating historical match goal instances cross-referenced with team identities.
-- Constructing non-scoring athlete tallies using selective outer groupings.
-- Generating relative team rosters using restrictive row combinations.
-- Aggregating dual-role performance metrics to calculate complete point and goal differentials.
+## 📂 Folder Structure
 
-### 🛍️ System 3: Artisanal E-Commerce Marketplace
+```text
+assignment-04/
+├── Assessment.ipynb
+├── autores.csv
+├── emprestimos.csv
+├── gols.csv
+├── jogadores.csv
+├── livros.csv
+├── membros.csv
+├── partidas.csv
+├── pedidos_planilha.csv
+├── README.md
+└── times.csv
+```
 
-A pure data architecture project focused on decomposing a multi-tenant flat spreadsheet into a secure relational layout:
-
-- Deconstructing interleaved customer, seller, product, and purchase entities.
-- Securing $1:1$ financial payouts via isolated banking entity connections.
-- Preserving historical transaction price states independently from fluid, changing catalog values.
-- Building relational bridge tables to cleanly handle many-to-many catalog tags.
+> **Note:** The local SQLite database file (`meu_banco.db`) and the university documentation folder (`college_documentation/`) are excluded from version control via `.gitignore`. To reproduce the database locally, run the notebook cells from the top using the provided CSV files.
 
 ---
 
 ## 🚀 Learning Outcomes
 
-By completing this comprehensive practical coursework, the following advanced database skills were mastered:
+By completing this assignment, the following skills were reinforced:
 
-- Fluidly navigating between relational query composition and declarative schema creation.
-- Isolating database entities to construct efficient, data-consistent execution pipelines.
-- Recognizing and restructuring multi-valued string attributes into true relational associations.
-- Isolating and resolving architectural design flaws in legacy database structures.
-- Designing databases that withstand production demands by strictly adhering to $1\text{NF}$, $2\text{NF}$, and $3\text{NF}$ standards.
-- Writing immutable financial and inventory audit trails that protect transaction histories from future data alterations.
+- Migrating raw CSV data into constrained relational tables in SQLite using Python (`pandas` + `sqlite3`)
+- Writing advanced SQL queries involving anti-joins, multi-alias joins, self-joins, and `UNION ALL`
+- Debugging aggregation, grouping, and sorting defects in SQL
+- Modeling and normalizing real-world business requirements up to **3NF**
+- Preserving immutable historical transaction values (`preco_unitario`) in e-commerce schemas
 
 ---
 
