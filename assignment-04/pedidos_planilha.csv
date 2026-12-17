@@ -1,0 +1,7 @@
+pedido_id,data,cliente,cli_email,cli_cidade,vendedor,vend_email,vend_pix,produto,preco_unit,qtd,categorias
+P001,2026-04-10,Marina Costa,marina@mail.com,São Paulo,Atelier Lua,lua@atelier.com.br,lua-pix-01,Vaso de cerâmica azul,85.00,2,"decoração; cerâmica"
+P001,2026-04-10,Marina Costa,marina@mail.com,São Paulo,Tecidos Nelm,nelm@tecidos.com.br,nelm-pix-02,Almofada bordada flores,45.00,1,"casa; têxtil; decoração"
+P002,2026-04-11,Tiago Reis,tiago@mail.com,Curitiba,Atelier Lua,lua@atelier.com.br,lua-pix-01,Vaso de cerâmica azul,85.00,1,"decoração; cerâmica"
+P003,2026-04-12,Marina Costa,marina@mail.com,São Paulo,Madeira Viva,madv@artesa.com.br,madv-pix-03,Porta-copos rústico (kit 4),60.00,1,"casa; madeira"
+P003,2026-04-12,Marina Costa,marina@mail.com,São Paulo,Tecidos Nelm,nelm@tecidos.com.br,nelm-pix-02,Almofada bordada flores,45.00,2,"casa; têxtil; decoração"
+P004,2026-04-15,Larissa Veiga,lari@mail.com,Recife,Madeira Viva,madv@artesa.com.br,madv-pix-03,Tábua de queijo entalhada,110.00,1,"cozinha; madeira"
